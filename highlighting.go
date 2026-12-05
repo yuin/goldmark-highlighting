@@ -339,7 +339,7 @@ func (r *htmlRenderer) render(
 		}
 		lexer = chroma.Coalesce(lexer)
 
-		iterator, err := lexer.Tokenise(nil, buffer.String())
+		iterator, err := lexer.Tokenise(buffer.String())
 		if err == nil {
 			fopts := append(formatterOptions, r.config.codeBlockFormatterOptions(n, source, rc)...)
 			formatter := chromahtml.New(fopts...)
